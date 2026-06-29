@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Morning Creek Outfitters — Horseback Wilderness Hunts · Cody, Wyoming</title>
+<meta name="description" content="Family-owned, licensed Wyoming outfitter guiding horseback wilderness hunts for bighorn sheep, mountain goat, moose, elk, mule deer, black bear and antelope out of Cody and the Shoshone National Forest."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          slate0:"#0a0e11", slate1:"#10171c", slate2:"#172127", steel:"#8ea3b0", glacier:"#dde7ec",
+          ice:"#7fb4cc", reticle:"#ff6a2b", muted:"#7e8c95", line:"#24323a", "line-soft":"#1a242b",
+        },
+        fontFamily:{ display:["Saira Condensed","sans-serif"], head:["Saira","sans-serif"], body:["Inter","sans-serif"] },
+        maxWidth:{ shell:"1240px" },
+      },
+    },
+  };
+</script>
+<style>
+  body{background:#0a0e11;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+  .ds{font-family:"Saira Condensed";text-transform:uppercase;}
+  .kick{font-family:Saira;font-weight:600;letter-spacing:.34em;text-transform:uppercase;font-size:12px;}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  .noanim .reveal{opacity:1!important;transform:none!important;}
+  .noanim #top{min-height:780px!important;height:780px!important;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;}}
+  .reticle{position:absolute;inset:0;z-index:20;pointer-events:none;}
+  .reticle line,.reticle circle,.reticle path{stroke:#ff6a2b;}
+  .scope-vignette{position:absolute;inset:0;z-index:15;pointer-events:none;
+    background:radial-gradient(circle at 50% 46%, transparent 38%, rgba(8,11,13,.55) 60%, rgba(8,11,13,.92) 78%);}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+  .pulse{animation:pulse 2.6s ease-in-out infinite;}
+</style>
+</head>
+<body class="font-body text-glacier antialiased selection:bg-reticle selection:text-slate0">
+
+<div class="fixed bottom-3 left-3 z-[60] hidden sm:flex items-center gap-2 rounded-sm border border-line bg-slate0/85 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase text-muted">
+  <span class="material-symbols-outlined text-reticle" style="font-size:14px">draw</span> Concept demo · Aoraki Creations
+</div>
+
+<!-- NAV -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+  <div class="max-w-shell mx-auto px-4 md:px-10 h-[78px] flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" class="shrink-0"><circle cx="20" cy="20" r="18" stroke="#ff6a2b" stroke-width="1.5"/><line x1="20" y1="3" x2="20" y2="37" stroke="#ff6a2b" stroke-width="1"/><line x1="3" y1="20" x2="37" y2="20" stroke="#ff6a2b" stroke-width="1"/><circle cx="20" cy="20" r="2" fill="#ff6a2b"/></svg>
+      <span class="leading-none"><span class="ds font-700 text-[19px] md:text-[21px] tracking-wide text-glacier block">MORNING CREEK</span><span class="kick text-[9px] text-ice mt-1 block">Outfitters · Cody, WY</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 head text-[13px] uppercase tracking-widest text-muted">
+      <a href="#hunts" class="hover:text-glacier transition">Hunts</a>
+      <a href="#camp" class="hover:text-glacier transition">Camp</a>
+      <a href="#draw" class="hover:text-glacier transition">The Draw</a>
+      <a href="#films" class="hover:text-glacier transition">Films</a>
+      <a href="#about" class="hover:text-glacier transition">About</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="mailto:MorningCreek1@gmail.com" class="hidden md:flex items-center gap-2 text-sm text-muted hover:text-glacier transition"><span class="material-symbols-outlined" style="font-size:18px">mail</span>Email John</a>
+      <a href="#inquire" class="bg-reticle text-slate0 head font-600 uppercase tracking-widest text-[12px] px-5 py-3 rounded-sm hover:brightness-110 transition">Request a Hunt</a>
+      <button id="menuBtn" class="lg:hidden text-glacier p-1"><span class="material-symbols-outlined">menu</span></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-line bg-slate0/95 backdrop-blur-xl px-6 py-4 space-y-3 head uppercase tracking-widest text-muted">
+    <a href="#hunts" class="block py-1">Hunts</a><a href="#camp" class="block py-1">Camp</a><a href="#draw" class="block py-1">The Draw</a>
+    <a href="#films" class="block py-1">Films</a><a href="#about" class="block py-1">About</a><a href="#inquire" class="block py-1 text-ice">Request a Hunt</a>
+  </div>
+</header>
+
+<!-- HERO with scope reticle -->
+<section id="top" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img src="assets/mc-006.jpg" alt="Snow-capped Absaroka peaks above a high-country basin near Cody, Wyoming" class="w-full h-full object-cover scale-110"/>
+    <div class="absolute inset-0 bg-slate0/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-slate0 via-transparent to-slate0/40"></div>
+  </div>
+  <div class="scope-vignette"></div>
+  <svg class="reticle hidden md:block" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <circle cx="50" cy="50" r="30" fill="none" stroke-width="0.12" opacity="0.5"/>
+    <line x1="50" y1="0" x2="50" y2="42" stroke-width="0.1" opacity="0.55"/>
+    <line x1="50" y1="58" x2="50" y2="100" stroke-width="0.1" opacity="0.55"/>
+    <line x1="0" y1="50" x2="42" y2="50" stroke-width="0.1" opacity="0.55"/>
+    <line x1="58" y1="50" x2="100" y2="50" stroke-width="0.1" opacity="0.55"/>
+    <g stroke-width="0.14" opacity="0.7">
+      <line x1="46" y1="62" x2="54" y2="62"/><line x1="47" y1="66" x2="53" y2="66"/><line x1="48" y1="70" x2="52" y2="70"/>
+      <line x1="46" y1="38" x2="54" y2="38"/><line x1="62" y1="46" x2="62" y2="54"/><line x1="38" y1="46" x2="38" y2="54"/>
+    </g>
+    <circle cx="50" cy="50" r="0.5" fill="#ff6a2b" stroke="none" class="pulse"/>
+  </svg>
+  <div class="absolute z-30 inset-6 md:inset-10 pointer-events-none">
+    <span class="absolute top-0 left-0 w-8 h-8 border-t border-l border-reticle/50"></span>
+    <span class="absolute top-0 right-0 w-8 h-8 border-t border-r border-reticle/50"></span>
+    <span class="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-reticle/50"></span>
+    <span class="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-reticle/50"></span>
+  </div>
+
+  <div class="relative z-30 text-center px-4 md:px-10 max-w-4xl">
+    <p class="kick text-reticle mb-5 reveal">Cody, Wyoming · Shoshone National Forest</p>
+    <h1 class="ds font-700 text-glacier leading-[0.9] text-[44px] sm:text-[66px] lg:text-[84px] reveal">
+      Horseback Into<br/>The High Country.
+    </h1>
+    <p class="mt-6 text-glacier/85 text-lg md:text-xl max-w-2xl mx-auto reveal">
+      Family-owned, fully guided wilderness hunts out of Cody, for sheep, goat, moose, elk, deer, bear and antelope. Well-trained mountain horses, a hand-picked crew, and country most people only see in photographs.
+    </p>
+    <div class="mt-9 flex flex-col sm:flex-row gap-4 justify-center reveal">
+      <a href="#inquire" class="bg-reticle text-slate0 head font-600 uppercase tracking-widest text-[13px] px-8 py-4 rounded-sm hover:brightness-110 transition">Request a Hunt</a>
+      <a href="#hunts" class="border border-glacier/30 text-glacier head uppercase tracking-widest text-[13px] px-8 py-4 rounded-sm hover:bg-white/5 transition flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined" style="font-size:18px">expand_more</span> Hunts &amp; Rates
+      </a>
+    </div>
+  </div>
+  <div class="absolute bottom-6 inset-x-0 z-30 flex justify-center reveal">
+    <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-ice/80 border border-line rounded-full px-4 py-1.5 bg-slate0/50 backdrop-blur">
+      <span class="material-symbols-outlined" style="font-size:14px">lock</span> Secure site — loads safely on every device
+    </span>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="border-y border-line-soft bg-slate1">
+  <div class="max-w-shell mx-auto px-4 md:px-10 py-5 grid grid-cols-2 md:grid-cols-5 text-center gap-y-4">
+    <div><p class="ds text-2xl text-glacier">BG&nbsp;254</p><p class="kick text-[9px] text-muted mt-1">WY Outfitter License</p></div>
+    <div><p class="ds text-2xl text-glacier">Shoshone</p><p class="kick text-[9px] text-muted mt-1">Permitted, National Forest</p></div>
+    <div><p class="ds text-2xl text-glacier">WYOGA</p><p class="kick text-[9px] text-muted mt-1">Member</p></div>
+    <div><p class="ds text-2xl text-glacier">Family</p><p class="kick text-[9px] text-muted mt-1">Owned &amp; Operated</p></div>
+    <div><p class="ds text-2xl text-glacier">Cody, WY</p><p class="kick text-[9px] text-muted mt-1">Base of Operations</p></div>
+  </div>
+</div>
+
+<!-- HUNTS -->
+<section id="hunts" class="py-24 md:py-32">
+  <div class="max-w-shell mx-auto px-4 md:px-10">
+    <div class="mb-12 reveal">
+      <p class="kick text-reticle mb-3">The Hunts</p>
+      <h2 class="ds font-700 text-glacier text-[38px] md:text-[54px] leading-none">Fully Guided, On Horseback</h2>
+      <p class="text-muted mt-4 max-w-xl">Every hunt is run out of the wilderness on well-trained mountain horses, with a hand-picked crew. Sheep is John's lifelong passion. Below is the full lineup with current rates.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <!-- Sheep feature -->
+      <article class="md:col-span-7 group relative rounded-md overflow-hidden border border-line min-h-[460px] flex flex-col justify-end reveal">
+        <img src="assets/mc-real-ram-aspens.jpg" alt="Hunter with a heavy-horned bighorn ram taken with Morning Creek Outfitters" class="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:opacity-95 group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate0 via-slate0/40 to-transparent"></div>
+        <div class="relative z-10 p-8">
+          <span class="inline-block kick text-[10px] text-slate0 bg-reticle px-3 py-1 rounded-sm mb-4">Signature Tag</span>
+          <h3 class="ds text-4xl text-glacier mb-2">Bighorn Sheep</h3>
+          <p class="text-glacier/75 max-w-md mb-4">"Sheep hunting is a personal passion of mine. I have extensive experience, and an outstanding record." Sept 1 to Oct 31, in the country sheep actually live.</p>
+          <div class="flex items-baseline gap-3"><span class="ds text-3xl text-ice">$12,000</span><span class="kick text-[10px] text-muted">10-day hunt</span></div>
+        </div>
+      </article>
+      <div class="md:col-span-5 grid grid-rows-2 gap-4">
+        <article class="group relative rounded-md overflow-hidden border border-line min-h-[222px] flex flex-col justify-end reveal">
+          <img src="assets/mc-273.jpg" alt="Mountain goat on a high cliff in the Absaroka range" class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:opacity-90 transition duration-700"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate0 via-slate0/40 to-transparent"></div>
+          <div class="relative z-10 p-6"><h3 class="ds text-2xl text-glacier">Mountain Goat</h3><p class="text-glacier/70 text-sm mb-2">Top-of-the-world hunts on the high rock. Sept 1 to Oct 31.</p><span class="ds text-xl text-ice">$9,500</span> <span class="kick text-[9px] text-muted">10 days</span></div>
+        </article>
+        <article class="group relative rounded-md overflow-hidden border border-line min-h-[222px] flex flex-col justify-end reveal">
+          <img src="assets/mc-elk-1.jpg" alt="Bull elk in the Shoshone National Forest high country" class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:opacity-90 transition duration-700"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate0 via-slate0/40 to-transparent"></div>
+          <div class="relative z-10 p-6"><h3 class="ds text-2xl text-glacier">Limited-Quota Elk</h3><p class="text-glacier/70 text-sm mb-2">From the family cabin deep in the Shoshone. Oct 1 to Oct 31.</p><span class="ds text-xl text-ice">$9,500</span> <span class="kick text-[9px] text-muted">7 days · each, 2 hunters / 1 guide</span></div>
+        </article>
+      </div>
+      <!-- Mule deer wide -->
+      <article class="md:col-span-7 group relative rounded-md overflow-hidden border border-line min-h-[240px] flex items-center reveal">
+        <img src="assets/mc-real-muledeer-snow.jpg" alt="Mule deer buck in snowy high-country sage near Cody, Wyoming" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:opacity-80 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate0 via-slate0/70 to-transparent"></div>
+        <div class="relative z-10 p-8 max-w-xl">
+          <h3 class="ds text-3xl text-glacier mb-2">Mule Deer</h3>
+          <p class="text-glacier/75 mb-3">Five-day, fully guided, with full cabin accommodations. Oct 1 to Oct 24.</p>
+          <div class="flex items-baseline gap-3"><span class="ds text-2xl text-ice">$7,500</span><span class="kick text-[10px] text-muted">5-day hunt · each</span></div>
+        </div>
+      </article>
+      <!-- Three smaller -->
+      <div class="md:col-span-5 grid grid-cols-1 sm:grid-cols-1 gap-4">
+        <article class="rounded-md border border-line bg-slate2 p-6 flex items-center justify-between reveal">
+          <div><h3 class="ds text-2xl text-glacier">Shiras Moose</h3><p class="text-glacier/65 text-sm">High-country wilderness moose.</p></div>
+          <div class="text-right"><span class="ds text-xl text-ice block">$9,500</span><span class="kick text-[9px] text-muted">7 days</span></div>
+        </article>
+        <article class="rounded-md border border-line bg-slate2 p-6 flex items-center justify-between reveal">
+          <div><h3 class="ds text-2xl text-glacier">Spring Black Bear</h3><p class="text-glacier/65 text-sm">Spring hunts in the high country.</p></div>
+          <div class="text-right"><span class="ds text-xl text-ice block">$6,000</span><span class="kick text-[9px] text-muted">5 days</span></div>
+        </article>
+        <article class="rounded-md border border-line bg-slate2 p-6 flex items-center justify-between reveal">
+          <div><h3 class="ds text-2xl text-glacier">Antelope</h3><p class="text-glacier/65 text-sm">Fast, fair-chase pronghorn.</p></div>
+          <div class="text-right"><span class="ds text-xl text-ice block">$5,000</span><span class="kick text-[9px] text-muted">3 days</span></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Full rate table -->
+    <div class="mt-12 grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 rounded-md border border-line bg-slate1 overflow-hidden reveal">
+        <div class="px-6 py-4 border-b border-line-soft flex items-center justify-between">
+          <p class="kick text-reticle">Rates</p><span class="kick text-[9px] text-muted">2026 Season</span>
+        </div>
+        <table class="w-full text-sm">
+          <tbody class="divide-y divide-line-soft">
+            <tr><td class="px-6 py-3 text-glacier">Bighorn Sheep <span class="text-muted">· Sept 1 to Oct 31</span></td><td class="px-3 py-3 text-muted text-right whitespace-nowrap">10 days</td><td class="px-6 py-3 ds text-ice text-right">$12,000</td></tr>
+            <tr><td class="px-6 py-3 text-glacier">Mountain Goat <span class="text-muted">· Sept 1 to Oct 31</span></td><td class="px-3 py-3 text-muted text-right whitespace-nowrap">10 days</td><td class="px-6 py-3 ds text-ice text-right">$9,500</td></tr>
+            <tr><td class="px-6 py-3 text-glacier">Shiras Moose</td><td class="px-3 py-3 text-muted text-right whitespace-nowrap">7 days</td><td class="px-6 py-3 ds text-ice text-right">$9,500</td></tr>
+            <tr><td class="px-6 py-3 text-glacier">Limited-Quota Elk <span class="text-muted">· 2 hunters / 1 guide · Oct 1 to Oct 31</span></td><td class="px-3 py-3 text-muted text-right whitespace-nowrap">7 days</td><td class="px-6 py-3 ds text-ice text-right">$9,500 ea</td></tr>
+            <tr><td class="px-6 py-3 text-glacier">Mule Deer <span class="text-muted">· fully guided, cabin · Oct 1 to Oct 24</span></td><td class="px-3 py-3 text-muted text-right whitespace-nowrap">5 days</td><td class="px-6 py-3 ds text-ice text-right">$7,500 ea</td></tr>
+            <tr><td class="px-6 py-3 text-glacier">Spring Black Bear</td><td class="px-3 py-3 text-muted text-right whitespace-nowrap">5 days</td><td class="px-6 py-3 ds text-ice text-right">$6,000</td></tr>
+            <tr><td class="px-6 py-3 text-glacier">Antelope</td><td class="px-3 py-3 text-muted text-right whitespace-nowrap">3 days</td><td class="px-6 py-3 ds text-ice text-right">$5,000</td></tr>
+            <tr><td class="px-6 py-3 text-glacier">Summer Trips <span class="text-muted">· horseback pack trips</span></td><td class="px-3 py-3 text-muted text-right whitespace-nowrap">per day</td><td class="px-6 py-3 ds text-ice text-right">$500 pp</td></tr>
+          </tbody>
+        </table>
+        <div class="px-6 py-3 border-t border-line-soft flex flex-wrap gap-x-8 gap-y-1 text-sm">
+          <span class="text-muted">Options:</span>
+          <span class="text-glacier">Private Guide <span class="text-ice ds">$250/day</span></span>
+          <span class="text-glacier">Non-Hunter <span class="text-ice ds">$250/day</span></span>
+        </div>
+      </div>
+      <div class="rounded-md border border-line bg-slate1 p-6 reveal">
+        <p class="kick text-reticle mb-4">Booking &amp; Deposits</p>
+        <ul class="space-y-3 text-sm text-glacier/80">
+          <li class="flex gap-3"><span class="material-symbols-outlined text-ice" style="font-size:18px">paid</span> 50% deposit books your hunt.</li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-ice" style="font-size:18px">verified_user</span> Didn't draw your tag? Your deposit is fully refunded.</li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-ice" style="font-size:18px">receipt_long</span> Hunter covers taxidermy, meat processing, and license/conservation stamp fees.</li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-ice" style="font-size:18px">forest</span> Permitted on the Shoshone National Forest.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMP / COUNTRY -->
+<section id="camp" class="py-24 md:py-28 border-y border-line-soft bg-slate1">
+  <div class="max-w-shell mx-auto px-4 md:px-10 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div class="reveal">
+      <p class="kick text-reticle mb-3">Camp &amp; Country</p>
+      <h2 class="ds font-700 text-glacier text-[36px] md:text-[50px] leading-none mb-6">A Cabin In Sunlight Valley</h2>
+      <p class="text-glacier/80 mb-5 max-w-lg">October hunts run out of a cabin set in the beautiful Sunlight Valley, with access to hundreds of square miles of national forest and wilderness. Elk hunts operate from the family cabin deep in the Shoshone, where we trailer to area trailheads and ride in from there.</p>
+      <div class="rounded-md border border-line bg-slate0/50 p-6">
+        <p class="kick text-[10px] text-reticle mb-4">A Day In Camp</p>
+        <ul class="space-y-3 text-sm text-glacier/80">
+          <li class="flex gap-3"><span class="ds text-ice w-16 shrink-0">4:30a</span> Home-cooked breakfast, then build your lunch at the fully stocked lunch bar while the guides ready the horses and set the plan.</li>
+          <li class="flex gap-3"><span class="ds text-ice w-16 shrink-0">Day</span> Day-hunt from the cabin to various trailheads, into hundreds of square miles of spectacular wilderness.</li>
+          <li class="flex gap-3"><span class="ds text-ice w-16 shrink-0">Evening</span> Back to the cabin for a good dinner, conversation about the day, and rest before you do it again.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal grid grid-cols-2 gap-3">
+      <img src="assets/mc-real-packstring.jpg" class="w-full h-64 object-cover rounded-md border border-line col-span-2" alt="Loaded pack string of horses by the cabin at Morning Creek camp"/>
+      <img src="assets/mc-053.jpg" class="w-full h-44 object-cover rounded-md border border-line" alt="High alpine basin in the Absaroka range"/>
+      <img src="assets/mc-hero-hires-1.jpg" class="w-full h-44 object-cover rounded-md border border-line" alt="Snow-covered peaks above the Shoshone high country"/>
+    </div>
+  </div>
+</section>
+
+<!-- THE DRAW -->
+<section id="draw" class="py-24 md:py-28">
+  <div class="max-w-shell mx-auto px-4 md:px-10">
+    <div class="max-w-2xl mb-12 reveal">
+      <p class="kick text-reticle mb-3">The Draw</p>
+      <h2 class="ds font-700 text-glacier text-[36px] md:text-[50px] leading-none mb-5">Don't Miss A Deadline</h2>
+      <p class="text-glacier/80">Wyoming is a limited-quota draw state, and sheep, goat and moose are once-in-a-lifetime tags. Here are the application windows and tentative draw dates so you can plan, and we'll help you with unit choice, points, and getting your application in on time.</p>
+    </div>
+    <div class="rounded-md border border-line bg-slate1 overflow-hidden reveal max-w-3xl">
+      <table class="w-full text-sm">
+        <thead><tr class="border-b border-line-soft text-left"><th class="px-6 py-3 kick text-[10px] text-muted font-600">Species</th><th class="px-6 py-3 kick text-[10px] text-muted font-600">Apply</th><th class="px-6 py-3 kick text-[10px] text-muted font-600 text-right">Tentative Draw</th></tr></thead>
+        <tbody class="divide-y divide-line-soft">
+          <tr><td class="px-6 py-3 text-glacier">Elk</td><td class="px-6 py-3 text-glacier/80">Jan 1 to 31</td><td class="px-6 py-3 text-ice ds text-right">May 15</td></tr>
+          <tr><td class="px-6 py-3 text-glacier">Deer &amp; Antelope</td><td class="px-6 py-3 text-glacier/80">Jan 1 to May 31</td><td class="px-6 py-3 text-ice ds text-right">July 3 to 10</td></tr>
+          <tr><td class="px-6 py-3 text-glacier">Sheep, Mountain Goat, Moose</td><td class="px-6 py-3 text-glacier/80">Jan 1 to April 17</td><td class="px-6 py-3 text-ice ds text-right">May 1 to 8</td></tr>
+        </tbody>
+      </table>
+      <div class="px-6 py-3 border-t border-line-soft text-sm text-muted">Preference-point-only purchasing period: <span class="text-glacier">July 5 to Oct 31</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FILMS -->
+<section id="films" class="py-20 md:py-24 border-y border-line-soft bg-slate1">
+  <div class="max-w-shell mx-auto px-4 md:px-10">
+    <div class="mb-10 reveal">
+      <p class="kick text-reticle mb-3">On Film</p>
+      <h2 class="ds font-700 text-glacier text-[34px] md:text-[48px] leading-none">From The Mountain</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal">
+        <div class="aspect-video rounded-md overflow-hidden border border-line bg-slate0">
+          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/lPiIH5HT02A" title="Dick Padgett's Sheep Hunt with John Porter of Morning Creek Outfitters" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="text-sm text-glacier/70 mt-3">Dick Padgett's Sheep Hunt with John Porter of Morning Creek Outfitters</p>
+      </div>
+      <div class="reveal">
+        <div class="aspect-video rounded-md overflow-hidden border border-line bg-slate0">
+          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/yggMB-V-0a8" title="Legend of the Prairie Princess — Morning Creek Outfitters" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="text-sm text-glacier/70 mt-3">Legend of the Prairie Princess</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="py-16 md:py-20">
+  <div class="max-w-shell mx-auto px-4 md:px-10">
+    <div class="flex items-center gap-4 mb-10 reveal"><div class="h-px bg-line flex-grow"></div><h2 class="ds text-2xl md:text-3xl text-glacier whitespace-nowrap">Off The Mountain</h2><div class="h-px bg-line flex-grow"></div></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <img src="assets/mc-real-ram-aspens.jpg" class="w-full h-44 md:h-56 object-cover rounded-md border border-line hover:opacity-90 transition reveal" alt="Hunter with a heavy bighorn ram in the aspens"/>
+      <img src="assets/mc-real-ram-snow.jpg" class="w-full h-44 md:h-56 object-cover rounded-md border border-line hover:opacity-90 transition reveal" alt="Hunter with a bighorn ram in the snow"/>
+      <img src="assets/mc-real-ram-two.jpg" class="w-full h-44 md:h-56 object-cover rounded-md border border-line hover:opacity-90 transition reveal" alt="Two hunters with a bighorn ram in the high rocks"/>
+      <img src="assets/mc-real-ram-fall.jpg" class="w-full h-44 md:h-56 object-cover rounded-md border border-line hover:opacity-90 transition reveal" alt="Hunter with a bighorn ram in fall"/>
+      <img src="assets/mc-real-muledeer-snow.jpg" class="w-full h-44 md:h-56 object-cover rounded-md border border-line hover:opacity-90 transition reveal" alt="Mule deer buck in the snow"/>
+      <img src="assets/mc-real-packstring.jpg" class="w-full h-44 md:h-56 object-cover rounded-md border border-line hover:opacity-90 transition reveal" alt="Pack string at camp"/>
+      <img src="assets/mc-bighorn-live-1.jpg" class="w-full h-44 md:h-56 object-cover rounded-md border border-line hover:opacity-90 transition reveal" alt="Wild bighorn ram on the rocks"/>
+      <img src="assets/mc-053.jpg" class="w-full h-44 md:h-56 object-cover rounded-md border border-line hover:opacity-90 transition reveal" alt="High alpine basin"/>
+    </div>
+    <p class="text-xs text-muted/60 mt-4 italic reveal">All photography is Morning Creek Outfitters' own.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 md:py-32 border-t border-line-soft bg-slate1">
+  <div class="max-w-shell mx-auto px-4 md:px-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <div class="reveal rounded-md overflow-hidden border border-line order-2 lg:order-1">
+      <img src="assets/mc-real-packstring.jpg" alt="Morning Creek Outfitters pack string at the cabin" class="w-full h-[460px] object-cover"/>
+    </div>
+    <div class="reveal order-1 lg:order-2">
+      <p class="kick text-reticle mb-3">The Outfitter</p>
+      <h2 class="ds font-700 text-glacier text-[34px] md:text-[48px] leading-none mb-6">John Porter &amp; Morning Creek</h2>
+      <p class="text-glacier/80 mb-4">Morning Creek Outfitters, LLC is owned and operated by John Porter and his wife. John started guiding young, alongside his father, an outfitter of fifteen years. He grew up with horses, and keeps well-trained mountain horses so the ride into the backcountry is a pleasure, not a chore.</p>
+      <p class="text-glacier/80 mb-4">The aim is simple: a quality hunt that can't be beat, and an experience you won't soon forget. John hand-picks his crew from some of the best in the business for their knowledge and experience in the backcountry.</p>
+      <p class="text-glacier/80 mb-8">A lot of hunters come back, year after year. Ask for references, there's a good chance John knows someone in your neck of the woods who's hunted with him and will tell you about it.</p>
+      <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+        <span class="flex items-center gap-2 text-muted"><span class="material-symbols-outlined text-ice" style="font-size:18px">verified</span> Licensed WY Outfitter BG 254</span>
+        <span class="flex items-center gap-2 text-muted"><span class="material-symbols-outlined text-ice" style="font-size:18px">groups</span> WYOGA Member</span>
+        <span class="flex items-center gap-2 text-muted"><span class="material-symbols-outlined text-ice" style="font-size:18px">forest</span> Permitted, Shoshone National Forest</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INQUIRE -->
+<section id="inquire" class="py-24 md:py-32 border-t border-line-soft">
+  <div class="max-w-shell mx-auto px-4 md:px-10 grid lg:grid-cols-2 gap-12 lg:gap-20">
+    <div class="reveal">
+      <p class="kick text-reticle mb-3">Ride In</p>
+      <h2 class="ds font-700 text-glacier text-[36px] md:text-[52px] leading-none mb-6">Request a Hunt</h2>
+      <p class="text-glacier/80 mb-10 max-w-md">Tell John the tag you're chasing and where you stand on points. He'll get back to you with honest options for your year.</p>
+      <div class="space-y-5">
+        <a href="mailto:MorningCreek1@gmail.com" class="flex items-center gap-4 group">
+          <span class="w-12 h-12 rounded-sm bg-reticle/15 border border-reticle/30 flex items-center justify-center"><span class="material-symbols-outlined text-reticle">mail</span></span>
+          <div><p class="kick text-[10px] text-muted">Email</p><p class="text-glacier group-hover:text-reticle transition">MorningCreek1@gmail.com</p></div>
+        </a>
+        <a href="tel:13075875343" class="flex items-center gap-4 group">
+          <span class="w-12 h-12 rounded-sm bg-reticle/15 border border-reticle/30 flex items-center justify-center"><span class="material-symbols-outlined text-reticle">call</span></span>
+          <div><p class="kick text-[10px] text-muted">Phone</p><p class="text-glacier group-hover:text-reticle transition">(307) 587-5343</p></div>
+        </a>
+        <div class="flex items-center gap-4">
+          <span class="w-12 h-12 rounded-sm bg-reticle/15 border border-reticle/30 flex items-center justify-center"><span class="material-symbols-outlined text-reticle">location_on</span></span>
+          <div><p class="kick text-[10px] text-muted">Location</p><p class="text-glacier">10 Creek Lane, Cody, WY 82414</p></div>
+        </div>
+      </div>
+    </div>
+    <form class="rounded-md border border-line bg-slate0/60 p-6 md:p-8 space-y-4 reveal" onsubmit="event.preventDefault();this.querySelector('#sent').classList.remove('hidden');">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="kick text-[10px] text-muted block mb-2">Name</label><input class="w-full bg-slate0 border border-line rounded-sm px-4 py-3 text-glacier focus:border-reticle focus:ring-0" type="text"/></div>
+        <div><label class="kick text-[10px] text-muted block mb-2">Phone</label><input class="w-full bg-slate0 border border-line rounded-sm px-4 py-3 text-glacier focus:border-reticle focus:ring-0" type="tel"/></div>
+      </div>
+      <div><label class="kick text-[10px] text-muted block mb-2">Email</label><input class="w-full bg-slate0 border border-line rounded-sm px-4 py-3 text-glacier focus:border-reticle focus:ring-0" type="email"/></div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="kick text-[10px] text-muted block mb-2">Hunt</label>
+          <select class="w-full bg-slate0 border border-line rounded-sm px-4 py-3 text-glacier focus:border-reticle focus:ring-0">
+            <option>Bighorn Sheep</option><option>Mountain Goat</option><option>Shiras Moose</option><option>Elk</option><option>Mule Deer</option><option>Spring Black Bear</option><option>Antelope</option><option>Summer Pack Trip</option>
+          </select></div>
+        <div><label class="kick text-[10px] text-muted block mb-2">Preference Points Held</label><input class="w-full bg-slate0 border border-line rounded-sm px-4 py-3 text-glacier focus:border-reticle focus:ring-0" type="text" placeholder="e.g. 7 sheep points"/></div>
+      </div>
+      <div><label class="kick text-[10px] text-muted block mb-2">Message</label><textarea rows="3" class="w-full bg-slate0 border border-line rounded-sm px-4 py-3 text-glacier focus:border-reticle focus:ring-0"></textarea></div>
+      <button type="submit" class="w-full bg-reticle text-slate0 head font-600 uppercase tracking-widest text-[13px] px-6 py-4 rounded-sm hover:brightness-110 transition">Send Request</button>
+      <p id="sent" class="hidden text-ice text-sm text-center">Thanks — this is a concept demo, so nothing was sent. On the live site this reaches John directly.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black border-t border-line-soft">
+  <div class="max-w-shell mx-auto px-4 md:px-10 py-16">
+    <div class="grid md:grid-cols-3 gap-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#ff6a2b" stroke-width="1.5"/><line x1="20" y1="3" x2="20" y2="37" stroke="#ff6a2b" stroke-width="1"/><line x1="3" y1="20" x2="37" y2="20" stroke="#ff6a2b" stroke-width="1"/><circle cx="20" cy="20" r="2" fill="#ff6a2b"/></svg>
+          <p class="ds font-700 text-lg text-glacier">MORNING CREEK OUTFITTERS</p>
+        </div>
+        <p class="text-muted text-sm max-w-xs">Family-owned horseback wilderness hunts out of Cody, Wyoming, and the Shoshone National Forest.</p>
+      </div>
+      <div class="text-sm">
+        <p class="kick text-[10px] text-muted mb-4">Hunts</p>
+        <ul class="space-y-2 text-glacier/80">
+          <li><a href="#hunts" class="hover:text-reticle">Sheep · Goat · Moose</a></li>
+          <li><a href="#hunts" class="hover:text-reticle">Elk · Mule Deer</a></li>
+          <li><a href="#hunts" class="hover:text-reticle">Black Bear · Antelope</a></li>
+          <li><a href="#hunts" class="hover:text-reticle">Summer Pack Trips</a></li>
+        </ul>
+      </div>
+      <div class="text-sm">
+        <p class="kick text-[10px] text-muted mb-4">Contact</p>
+        <ul class="space-y-2 text-glacier/80">
+          <li><a href="mailto:MorningCreek1@gmail.com" class="hover:text-reticle">MorningCreek1@gmail.com</a></li>
+          <li><a href="tel:13075875343" class="hover:text-reticle">(307) 587-5343</a></li>
+          <li>10 Creek Lane, Cody, WY 82414</li>
+          <li class="text-muted">WY Outfitter License BG 254 · WYOGA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-line-soft mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted/60">
+      <p>© Morning Creek Outfitters · Licensed by the Wyoming Board of Outfitters &amp; Professional Guides.</p>
+      <p>Concept demo built by <span class="text-muted">Aoraki Creations</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  if(location.search.includes('noanim'))document.documentElement.classList.add('noanim');
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>{const s=scrollY>40;nav.classList.toggle('bg-slate0/90',s);nav.classList.toggle('backdrop-blur-xl',s);nav.classList.toggle('border-line-soft',s);});
+  document.getElementById('menuBtn').onclick=()=>document.getElementById('mobileMenu').classList.toggle('hidden');
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el);});
+</script>
+</body>
+</html>
